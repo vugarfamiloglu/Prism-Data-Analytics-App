@@ -1,0 +1,38 @@
+{
+  "name": "prism-data-analytics-app",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Prism Data Analytics App — code + dashboard data analytics with PowerBI-class interactive charts. Upload data, write SQL or a Python-like DSL, chart results, ask AI for help. One prism, every view.",
+  "scripts": {
+    "dev": "next dev -p 5151",
+    "build": "next build",
+    "start": "next start -p 5151",
+    "seed": "tsx scripts/seed.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.30.1",
+    "@monaco-editor/react": "^4.6.0",
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.3.0",
+    "clsx": "^2.1.1",
+    "jose": "^5.9.6",
+    "lucide-react": "^0.460.0",
+    "next": "15.0.3",
+    "openai": "^4.73.0",
+    "react": "19.0.0-rc-66855b96-20241106",
+    "react-dom": "19.0.0-rc-66855b96-20241106"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/better-sqlite3": "^7.6.11",
+    "@types/node": "^22.9.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.15",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}

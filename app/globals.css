@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ *
+ *  Prism — midnight + violet + cyan
+ *  Card surfaces are subtly tinted glass; the "prism" is rendered as
+ *  a 6-stop linear gradient that appears on hero strokes only.
+ * ------------------------------------------------------------------ */
+
+@layer base {
+  html, body {
+    background: theme('colors.ink.900');
+    color: theme('colors.chalk.100');
+    font-family: theme('fontFamily.sans');
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: theme('colors.violet.500');
+    color: theme('colors.chalk.50');
+  }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: theme('colors.ink.900'); }
+  ::-webkit-scrollbar-thumb { background: theme('colors.ink.700'); border-radius: 6px; }
+  ::-webkit-scrollbar-thumb:hover { background: theme('colors.ink.600'); }
+
+  .display { font-family: theme('fontFamily.display'); letter-spacing: -0.012em; }
+  .num     { font-family: theme('fontFamily.mono'); font-variant-numeric: tabular-nums; }
+  .mono    { font-family: theme('fontFamily.mono'); }
+}
+
+@layer components {
+  /* ─── Card / panel surfaces (glassmorphic on midnight) ─────────── */
+  .panel {
+    @apply rounded-xl border border-rule bg-ink-800/60 backdrop-blur-sm;
+    box-shadow: theme('boxShadow.card');
+  }
+  .panel-flat   { @apply rounded-xl border border-rule bg-ink-800; }
+  .panel-hover  { @apply panel transition-colors hover:bg-ink-800 hover:border-ink-600; }
+  .hairline     { @apply border-t border-rule; }
+  .glass {
+    @apply rounded-xl border border-rule;
+    background: linear-gradient(180deg, rgba(255,255,255,0.025), rgba(255,255,255,0));
+    backdrop-filter: blur(10px);
+  }
+
+  /* ─── Buttons ─────────────────────────────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg
+           bg-violet-500 text-chalk-50 px-3.5 py-2 text-[13px] font-medium
+           transition-all hover:bg-violet-400 hover:shadow-violet-glow
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg
+           border border-ink-600 bg-ink-800 text-chalk-200 px-3.5 py-2 text-[13px] font-medium
+           transition-colors hover:border-violet-400 hover:text-violet-300
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-cyan {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg
+           bg-cyan-500 text-ink-900 px-3.5 py-2 text-[13px] font-semibold
+           transition-all hover:bg-cyan-400 hover:shadow-cyan-glow
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg
+           text-chalk-300 px-2.5 py-1.5 text-[12.5px] font-medium
+           transition-colors hover:bg-ink-700 hover:text-chalk-100;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg
+           bg-err/10 text-err border border-err/40 px-3.5 py-2 text-[13px] font-semibold
+           transition-all hover:bg-err/20;
+  }
+  .btn-xs { @apply text-[11.5px] px-2.5 py-1.5; }
+
+  /* ─── Forms ─────────────────────────────────────────────────── */
+  .input {
+    @apply w-full rounded-lg border border-ink-600 bg-ink-900 px-3 py-2 text-[13.5px]
+           text-chalk-100 placeholder:text-chalk-500
+           focus:outline-none focus:border-violet-400 focus:ring-1 focus:ring-violet-400/50;
+  }
+  .input-mono { @apply input mono text-[13px]; }
+  .label  { @apply block text-[10.5px] uppercase tracking-[0.14em] text-chalk-400 mb-1.5; }
+  .help   { @apply mt-1.5 text-[11.5px] text-chalk-500; }
+
+  /* ─── Pills / chips ─────────────────────────────────────────── */
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium;
+  }
+  .pill-ok     { @apply pill bg-ok/10     text-ok     ring-1 ring-ok/30; }
+  .pill-warn   { @apply pill bg-warn/10   text-warn   ring-1 ring-warn/30; }
+  .pill-err    { @apply pill bg-err/10    text-err    ring-1 ring-err/40; }
+  .pill-violet { @apply pill bg-violet-500/15 text-violet-300 ring-1 ring-violet-500/30; }
+  .pill-cyan   { @apply pill bg-cyan-500/15   text-cyan-300   ring-1 ring-cyan-500/30; }
+  .pill-muted  { @apply pill bg-ink-700        text-chalk-300  ring-1 ring-rule; }
+
+  /* Column type badges — small, mono, color-coded by inferred type */
+  .col-type {
+    @apply mono inline-flex items-center rounded px-1.5 py-0.5 text-[10px] uppercase tracking-[0.05em];
+  }
+  .col-type-int  { @apply col-type bg-cyan-500/15   text-cyan-300; }
+  .col-type-real { @apply col-type bg-cyan-500/15   text-cyan-300; }
+  .col-type-text { @apply col-type bg-violet-500/15 text-violet-300; }
+  .col-type-date { @apply col-type bg-warn/15       text-warn; }
+  .col-type-bool { @apply col-type bg-ok/15         text-ok; }
+  .col-type-null { @apply col-type bg-ink-700       text-chalk-400; }
+
+  /* ─── Live dot, section header, page title ───────────────────── */
+  .pulse-dot       { @apply inline-block h-1.5 w-1.5 rounded-full bg-violet-400 animate-pulse-dot; }
+  .section-title   { @apply text-[10.5px] uppercase tracking-[0.14em] text-chalk-400 font-medium; }
+  .page-title      { @apply display text-[26px] font-semibold text-chalk-50; }
+  .page-subtitle   { @apply text-[13px] text-chalk-400 mt-1; }
+
+  /* ─── KPI tile ─────────────────────────────────────────────── */
+  .kpi             { @apply panel-flat px-4 py-3; }
+  .kpi-label       { @apply text-[10.5px] uppercase tracking-wider text-chalk-400; }
+  .kpi-value       { @apply num text-[22px] text-chalk-50 mt-1; }
+  .kpi-foot        { @apply text-[11px] text-chalk-400 mt-1; }
+
+  /* ─── Table ─────────────────────────────────────────────── */
+  .p-table         { @apply w-full text-[13px]; }
+  .p-table th {
+    @apply text-left text-[10.5px] uppercase tracking-[0.12em] text-chalk-400 font-medium py-2 px-3 bg-ink-900/50 border-b border-rule;
+  }
+  .p-table td      { @apply py-2.5 px-3 border-b border-rule/60 text-chalk-200; }
+  .p-table tbody tr:hover    { @apply bg-ink-800/40; }
+  .p-table.compact th        { @apply py-1.5 px-2 text-[10px]; }
+  .p-table.compact td        { @apply py-1.5 px-2 text-[12px]; }
+
+  /* ─── Shimmer skeleton ─────────────────────────────────────── */
+  .skeleton {
+    background: linear-gradient(90deg, theme('colors.ink.800') 25%, theme('colors.ink.700') 50%, theme('colors.ink.800') 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.8s linear infinite;
+    @apply rounded-lg;
+  }
+
+  /* ─── The wordmark gradient — used sparingly for hero strokes ── */
+  .gradient-text {
+    background-image: linear-gradient(135deg, theme('colors.violet.400'), theme('colors.cyan.400'), theme('colors.violet.500'));
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradient 8s ease-in-out infinite;
+  }
+  .gradient-stroke {
+    @apply h-px w-full;
+    background: linear-gradient(90deg,
+      theme('colors.violet.500'),
+      theme('colors.cyan.400'),
+      theme('colors.violet.500'));
+    background-size: 200% 100%;
+    animation: gradient 6s ease-in-out infinite;
+  }
+}
